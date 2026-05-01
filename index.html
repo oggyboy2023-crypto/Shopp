@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerrard Sailor Shop</title>
+    <style>
+        body { background: #000; color: #fff; font-family: sans-serif; text-align: center; margin: 0; padding-bottom: 80px; }
+        .box { border: 1px solid #00d2ff; margin: 10px; padding: 15px; border-radius: 8px; background: #111; }
+        .price { color: #00d2ff; font-weight: bold; font-size: 1.2rem; }
+        .qty { font-size: 0.8rem; color: #888; margin-bottom: 5px; }
+        .btn { background: #00d2ff; border: none; padding: 10px; width: 100%; font-weight: bold; margin-top: 10px; border-radius: 5px; }
+        .footer { position: fixed; bottom: 0; width: 100%; background: #161b22; padding: 15px; border-top: 2px solid #00d2ff; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+    <h2 style="color:#00d2ff; padding-top: 20px;">GERRARD SAILOR SHOP</h2>
+    <div id="items"></div>
+    <div class="footer">
+        <button onclick="send()" style="width:100%; padding:12px; background:#00d2ff; font-weight:bold; border-radius:8px;">កម្ម៉ង់តាម TELEGRAM</button>
+    </div>
+    <script>
+        const prods = [
+            {n:"Aura crate", q:"500 pcs", p:1}, {n:"Clan reroll", q:"500k", p:1},
+            {n:"Mythic Chets", q:"50k", p:1}, {n:"2×drop", q:"1", p:2},
+            {n:"2×lucky", q:"1", p:1.5}, {n:"Ascension guide", q:"lv1-10", p:2},
+            {n:"Broken sword", q:"500", p:0.5}, {n:"Crystal key", q:"100", p:0.5},
+            {n:"bloodline stone", q:"2k", p:0.5}, {n:"tower key", q:"1k", p:0.5}
+        ];
+        let cart = [];
+        const div = document.getElementById('items');
+        prods.forEach((p, i) => {
+            div.innerHTML += `<div class="box"><div><strong>${p.n}</strong></div><div class="qty">${p.q}</div><div class="price">$${p.p.toFixed(2)}</div><button class="btn" onclick="add(${i})">ជ្រើសរើស</button></div>`;
+        });
+        function add(i) { cart.push(prods[i]); alert("បានបន្ថែម: " + prods[i].n); }
+        function send() {
+            if(cart.length === 0) { alert("សូមរើសអីវ៉ាន់សិនបង!"); return; }
+            const m = `សួស្តីបង! ខ្ញុំចង់ទិញ៖%0A${cart.map(x=>"- "+x.n).join("%0A")}`;
+            window.open("https://t.me/Gerrard_XD?text="+m);
+        }
+    </script>
+</body>
+</html>
+buy 
